@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Mood Music</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><div class="eyebrow">Mood player</div><h1>Mood Music</h1></div>
+      <button id="restartBtn" class="ghost hidden">New mood check</button>
+    </header>
+
+    <section id="setupView" class="card setup-card">
+      <div class="step-meta"><span id="stepText">1 / 5</span><span>5 levels · no typing</span></div>
+      <div class="progress-track"><div id="questionProgress" class="progress-fill"></div></div>
+      <div id="questionHost"></div>
+      <div class="setup-actions">
+        <button id="backBtn" class="ghost" disabled>Back</button>
+        <button id="nextBtn" class="primary">Next</button>
+      </div>
+    </section>
+
+    <section id="playerView" class="hidden">
+      <section class="card mood-card" id="moodCard">
+        <div class="mood-head">
+          <div id="moodEmoji" class="mood-emoji">🎧</div>
+          <div class="mood-text">
+            <div class="eyebrow">Your mood right now</div>
+            <h2 id="moodName">–</h2>
+            <p id="moodNote" class="muted">Reading your answers…</p>
+          </div>
+        </div>
+        <ol id="journey" class="journey" aria-label="Mood journey"></ol>
+      </section>
+
+      <div class="grid">
+        <section class="card now-card">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Now playing</div>
+              <h2 id="nowTitle">Finding your first song…</h2>
+              <p id="nowArtist" class="muted">Searching YouTube for music that fits your mood.</p>
+            </div>
+            <div id="nowChip" class="badge hidden">—</div>
+          </div>
+
+          <div id="youtubeWrap" class="youtube-wrap">
+            <div id="youtubePlayer"></div>
+            <div id="playerLoading" class="player-loading">
+              <div class="player-load-line"></div>
+              <div class="player-load-message" id="playerLoadMessage">Finding your first song…</div>
+            </div>
+          </div>
+
+          <div class="transport">
+            <button id="previousBtn" aria-label="Previous" title="Previous">⏮</button>
+            <button id="playPauseBtn" class="big" aria-label="Play" title="Play">▶</button>
+            <button id="nextTrackBtn" aria-label="Next" title="Next">⏭</button>
+          </div>
+          <div class="slider-row">
+            <span id="elapsed">0:00</span>
+            <input id="seekSlider" type="range" min="0" max="1000" value="0" aria-label="Seek">
+            <span id="duration">0:00</span>
+          </div>
+          <div class="slider-row compact">
+            <span>🔉</span><input id="volumeSlider" type="range" min="0" max="100" value="70" aria-label="Volume"><span>🔊</span>
+          </div>
+          <div id="statusLine" class="status">Starting…</div>
+        </section>
+
+        <aside class="card queue-card">
+          <div class="section-head">
+            <div><div class="eyebrow">Prediction</div><h2>Up next</h2></div>
+            <span id="queueState" class="queue-state">Preparing…</span>
+          </div>
+          <p id="fetchNote" class="muted fetch-note">Starting the search…</p>
+          <div id="queueList" class="queue-list"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div id="verifierBox" class="verifier-box idle" title="Play-testing the next song (muted)"><div class="verifier-scale"><div id="verifierPlayer"></div></div></div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="/pipeline.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
